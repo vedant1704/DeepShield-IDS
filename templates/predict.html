@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Predict | IDS NSL-KDD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">IDS NSL-KDD</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/predict">Predict</a></li>
+            <li class="nav-item"><a class="nav-link" href="/upload">Upload</a></li>
+            <li class="nav-item"><a class="nav-link" href="/analytics">Analytics</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title">Single Record Prediction</h2>
+              <p class="text-muted">Enter network traffic features to classify the record as Normal or Attack.</p>
+              {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+              {% endwith %}
+              <form method="post" action="/predict">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Protocol Type</label>
+                    <select name="protocol_type" class="form-select" required>
+                      <option value="tcp">tcp</option>
+                      <option value="udp">udp</option>
+                      <option value="icmp">icmp</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Service</label>
+                    <input type="text" name="service" class="form-control" placeholder="http" required>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Flag</label>
+                    <input type="text" name="flag" class="form-control" placeholder="SF" required>
+                  </div>
+                  {% for feature in ['duration','src_bytes','dst_bytes','land','wrong_fragment','urgent','hot','num_failed_logins','logged_in','num_compromised','root_shell','su_attempted','num_root','num_file_creations','num_shells','num_access_files','num_outbound_cmds','is_host_login','is_guest_login','count','srv_count','serror_rate','srv_serror_rate','rerror_rate','srv_rerror_rate','same_srv_rate','diff_srv_rate','srv_diff_host_rate','dst_host_count','dst_host_srv_count','dst_host_same_srv_rate','dst_host_diff_srv_rate','dst_host_same_src_port_rate','dst_host_srv_diff_host_rate','dst_host_serror_rate','dst_host_srv_serror_rate','dst_host_rerror_rate','dst_host_srv_rerror_rate'] %}
+                  <div class="col-md-4">
+                    <label class="form-label text-capitalize">{{ feature.replace('_', ' ') }}</label>
+                    <input type="number" step="any" name="{{ feature }}" class="form-control" placeholder="0" required>
+                  </div>
+                  {% endfor %}
+                </div>
+                <div class="mt-4">
+                  <button type="submit" class="btn btn-primary">Predict</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

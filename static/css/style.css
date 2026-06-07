@@ -1,0 +1,53 @@
+body {
+  background: #0b1530;
+  color: #f5f8ff;
+  min-height: 100vh;
+}
+
+.navbar-brand,
+.nav-link {
+  color: #ffffff !important;
+}
+
+.card {
+  border: none;
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.btn-primary {
+  background-color: #1f8efa;
+  border-color: #1f8efa;
+}
+
+.btn-outline-light {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.card-title,
+h2,
+h5 {
+  color: #ffffff;
+}
+
+.form-control,
+.form-select {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: #1f8efa;
+  box-shadow: none;
+}
+
+.alert {
+  border-radius: 0.75rem;
+}
